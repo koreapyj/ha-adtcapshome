@@ -1,0 +1,21 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF", "SIM", "ASYNC"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012", "SIM105"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ASYNC240"]
+".local/*" = ["ASYNC109", "ASYNC240"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components"]
+combine-as-imports = true

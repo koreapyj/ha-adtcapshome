@@ -1,0 +1,14 @@
+{
+  "domain": "adtcapshome",
+  "name": "ADT Caps Home",
+  "after_dependencies": ["media_source"],
+  "codeowners": ["@koreapyj"],
+  "config_flow": true,
+  "dependencies": ["http", "stream"],
+  "documentation": "https://github.com/koreapyj/ha-adtcapshome",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/koreapyj/ha-adtcapshome/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

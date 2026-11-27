@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ADT Caps Home",
+        "description": "Choose how to log in. Only the auto-login token is stored; the password is not.",
+        "menu_options": {
+          "password": "ID and password",
+          "token": "Existing auto-login token"
+        }
+      },
+      "password": {
+        "title": "Log in",
+        "description": "Unified ID (SSO) accounts are not supported.",
+        "data": {
+          "user_id": "ID",
+          "password": "Password"
+        }
+      },
+      "token": {
+        "title": "Auto-login token",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "The value used as ADT_TOKEN by adtcapshome-mqtt."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "The stored token for {user_id} is no longer accepted.",
+        "menu_options": {
+          "password": "Password",
+          "token": "Auto-login token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login was refused. Check the ID, password or token.",
+      "cannot_connect": "Could not reach ADT Caps Home.",
+      "no_token": "Login succeeded but no auto-login token was returned."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Logged in again.",
+      "wrong_account": "That login belongs to a different account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ADT Caps Home options",
+        "data": {
+          "scan_interval": "Fallback polling interval",
+          "archive_enabled": "Archive doorcam recordings",
+          "archive_media_dir": "Media folder",
+          "archive_subpath": "Folder inside the media folder",
+          "archive_template": "File path template",
+          "archive_retention_days": "Delete archived recordings after"
+        },
+        "data_description": {
+          "scan_interval": "State changes arrive by push; polling only covers missed events.",
+          "archive_enabled": "Download every recording once it is saved, before the server deletes it.",
+          "archive_subpath": "As shown in the media browser, for example a network storage name. The folder must already exist; it is never created, so a missing network share cannot fill the local disk.",
+          "archive_template": "Fields: {device_type}, {device_id}, {device_name}, {status_type}, {noti_id}, {time:<strftime format>}.",
+          "archive_retention_days": "0 keeps recordings forever. Otherwise every file under the folder that matches the template and is older than this is deleted, including files stored earlier."
+        }
+      }
+    },
+    "error": {
+      "invalid_template": "The template is invalid, leaves the folder, or has no {time} or {noti_id}.",
+      "invalid_folder": "The folder is not valid.",
+      "folder_not_writable": "The folder does not exist or is not writable."
+    }
+  },
+  "entity": {
+    "event": {
+      "doorcam": {
+        "name": "Event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "motion": "Motion detected",
+              "record": "Recording",
+              "prowl": "Loitering detected",
+              "recording_saved": "Recording saved"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_event": {
+        "name": "Last event"
+      }
+    }
+  }
+}

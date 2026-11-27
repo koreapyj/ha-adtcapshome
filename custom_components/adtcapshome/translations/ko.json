@@ -1,0 +1,98 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ADT캡스홈",
+        "description": "로그인 방법을 선택하세요. 자동 로그인 토큰만 저장하며 비밀번호는 저장하지 않습니다.",
+        "menu_options": {
+          "password": "아이디와 비밀번호",
+          "token": "기존 자동 로그인 토큰"
+        }
+      },
+      "password": {
+        "title": "로그인",
+        "description": "통합 ID(SSO) 계정은 지원하지 않습니다.",
+        "data": {
+          "user_id": "아이디",
+          "password": "비밀번호"
+        }
+      },
+      "token": {
+        "title": "자동 로그인 토큰",
+        "data": {
+          "token": "토큰"
+        },
+        "data_description": {
+          "token": "adtcapshome-mqtt에서 ADT_TOKEN으로 쓰던 값입니다."
+        }
+      },
+      "reauth_confirm": {
+        "title": "다시 로그인",
+        "description": "{user_id} 계정의 저장된 토큰이 더 이상 유효하지 않습니다.",
+        "menu_options": {
+          "password": "비밀번호",
+          "token": "자동 로그인 토큰"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "로그인이 거부되었습니다. 아이디, 비밀번호 또는 토큰을 확인하세요.",
+      "cannot_connect": "ADT캡스홈에 연결할 수 없습니다.",
+      "no_token": "로그인은 되었지만 자동 로그인 토큰을 받지 못했습니다."
+    },
+    "abort": {
+      "already_configured": "이미 설정된 계정입니다.",
+      "reauth_successful": "다시 로그인했습니다.",
+      "wrong_account": "다른 계정의 로그인 정보입니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ADT캡스홈 옵션",
+        "data": {
+          "scan_interval": "보조 폴링 주기",
+          "archive_enabled": "도어캠 녹화 영상 자동 보관",
+          "archive_media_dir": "미디어 폴더",
+          "archive_subpath": "미디어 폴더 안의 하위 폴더",
+          "archive_template": "파일 경로 템플릿",
+          "archive_retention_days": "보관 영상 삭제 기준"
+        },
+        "data_description": {
+          "scan_interval": "상태 변화는 푸시로 받습니다. 폴링은 놓친 이벤트를 보완하는 용도입니다.",
+          "archive_enabled": "서버가 삭제하기 전에, 녹화가 저장되는 즉시 한 번씩 내려받습니다.",
+          "archive_subpath": "미디어 브라우저에 보이는 그대로 적습니다(예: 네트워크 저장소 이름). 폴더는 미리 있어야 하며 자동으로 만들지 않습니다. 네트워크 저장소가 빠졌을 때 내부 디스크가 차는 것을 막기 위해서입니다.",
+          "archive_template": "사용 가능한 항목: {device_type}, {device_id}, {device_name}, {status_type}, {noti_id}, {time:<strftime 서식>}.",
+          "archive_retention_days": "0이면 삭제하지 않습니다. 그 외에는 폴더 아래에서 템플릿과 일치하고 이 기간보다 오래된 파일을 모두 삭제하며, 이전에 저장해 둔 파일도 포함됩니다."
+        }
+      }
+    },
+    "error": {
+      "invalid_template": "템플릿이 잘못되었거나, 폴더 밖을 가리키거나, {time} 또는 {noti_id}가 없습니다.",
+      "invalid_folder": "폴더가 올바르지 않습니다.",
+      "folder_not_writable": "폴더가 없거나 쓸 수 없습니다."
+    }
+  },
+  "entity": {
+    "event": {
+      "doorcam": {
+        "name": "이벤트",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "motion": "움직임 감지",
+              "record": "녹화",
+              "prowl": "배회 감지",
+              "recording_saved": "녹화 저장 완료"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "last_event": {
+        "name": "최근 이벤트"
+      }
+    }
+  }
+}
